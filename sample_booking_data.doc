@@ -1,0 +1,173 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>بيانات حجز الوحدة السكنية</title>
+<style>
+body {
+    font-family: 'Arial', 'Tahoma', sans-serif;
+    font-size: 14pt;
+    direction: rtl;
+    text-align: right;
+    line-height: 2;
+    margin: 50px;
+}
+h1 {
+    text-align: center;
+    color: #1a5276;
+    border-bottom: 3px solid #1a5276;
+    padding-bottom: 10px;
+}
+h2 {
+    color: #2980b9;
+    margin-top: 30px;
+    border-right: 5px solid #2980b9;
+    padding-right: 15px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+td {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+}
+td:first-child {
+    background: #f8f9fa;
+    font-weight: bold;
+    width: 200px;
+    color: #1a5276;
+}
+.header-info {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #e8f4f8;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🏠 استمارة حجز وحدة سكنية</h1>
+<div class="header-info">
+    <strong>بنك الإسكان والتعمير</strong><br>
+    نموذج بيانات الحجز الإلكتروني
+</div>
+
+<h2>📋 البيانات الشخصية</h2>
+<table>
+    <tr>
+        <td>الاسم بالعربية:</td>
+        <td>أحمد محمد عبدالله إبراهيم</td>
+    </tr>
+    <tr>
+        <td>الاسم بالانجليزية:</td>
+        <td>Ahmed Mohamed Abdullah Ibrahim</td>
+    </tr>
+    <tr>
+        <td>الرقم القومي:</td>
+        <td>29001011234567</td>
+    </tr>
+    <tr>
+        <td>تاريخ الميلاد:</td>
+        <td>1990/01/01</td>
+    </tr>
+    <tr>
+        <td>النوع:</td>
+        <td>ذكر</td>
+    </tr>
+    <tr>
+        <td>الحالة الاجتماعية:</td>
+        <td>متزوج</td>
+    </tr>
+</table>
+
+<h2>📞 بيانات التواصل</h2>
+<table>
+    <tr>
+        <td>رقم الموبايل:</td>
+        <td>01012345678</td>
+    </tr>
+    <tr>
+        <td>رقم الموبايل البديل:</td>
+        <td>01123456789</td>
+    </tr>
+    <tr>
+        <td>البريد الإلكتروني:</td>
+        <td>ahmed.mohamed@gmail.com</td>
+    </tr>
+    <tr>
+        <td>العنوان:</td>
+        <td>15 شارع التحرير، مدينة نصر</td>
+    </tr>
+    <tr>
+        <td>المحافظة:</td>
+        <td>القاهرة</td>
+    </tr>
+</table>
+
+<h2>💼 البيانات الوظيفية</h2>
+<table>
+    <tr>
+        <td>الوظيفة:</td>
+        <td>مهندس برمجيات</td>
+    </tr>
+    <tr>
+        <td>جهة العمل:</td>
+        <td>شركة تكنولوجيا المعلومات المتقدمة</td>
+    </tr>
+    <tr>
+        <td>الدخل الشهري:</td>
+        <td>25000</td>
+    </tr>
+</table>
+
+<h2>🏢 بيانات الوحدة المطلوبة</h2>
+<table>
+    <tr>
+        <td>المشروع المطلوب:</td>
+        <td>سكن مصر</td>
+    </tr>
+    <tr>
+        <td>المدينة:</td>
+        <td>القاهرة الجديدة</td>
+    </tr>
+    <tr>
+        <td>نوع الوحدة:</td>
+        <td>شقة</td>
+    </tr>
+    <tr>
+        <td>المساحة المطلوبة:</td>
+        <td>120 متر</td>
+    </tr>
+    <tr>
+        <td>عدد الغرف:</td>
+        <td>3</td>
+    </tr>
+    <tr>
+        <td>الطابق المفضل:</td>
+        <td>متكرر</td>
+    </tr>
+</table>
+
+<h2>📝 ملاحظات إضافية</h2>
+<p>
+أرغب في الحصول على وحدة سكنية بتشطيب كامل، ويفضل أن تكون قريبة من المحور المركزي والخدمات.
+</p>
+
+<br><br>
+<table style="border: none;">
+    <tr style="border: none;">
+        <td style="border: none; text-align: center;">
+            التوقيع: ________________<br>
+            التاريخ: 2026/01/02
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 اختبار النظام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #fff;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        .test-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .test-section h2 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .status {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .status.pass { background: #2ecc71; }
+        .status.fail { background: #e74c3c; }
+        .status.pending { background: #f39c12; }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover { background: #27ae60; }
+        .btn.secondary { background: #3498db; }
+        .btn.secondary:hover { background: #2980b9; }
+        #log {
+            background: #1a1a2e;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+            color: #00ff00;
+        }
+        .log-entry { padding: 3px 0; }
+        .log-entry.error { color: #e74c3c; }
+        .log-entry.success { color: #2ecc71; }
+        .log-entry.info { color: #3498db; }
+        a { color: #f39c12; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 اختبار نظام الحجز الذكي</h1>
+
+        <!-- Test Results -->
+        <div class="test-section">
+            <h2>📋 نتائج الاختبارات</h2>
+            <div id="test-results"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="test-section">
+            <h2>🔧 إجراءات الاختبار</h2>
+            <button class="btn" onclick="runAllTests()">▶️ تشغيل جميع الاختبارات</button>
+            <button class="btn secondary" onclick="testFileParser()">📄 اختبار محلل الملفات</button>
+            <button class="btn secondary" onclick="testAPI()">🌐 اختبار API</button>
+            <button class="btn secondary" onclick="testValidation()">✅ اختبار التحقق</button>
+            <button class="btn secondary" onclick="testStorage()">💾 اختبار التخزين</button>
+            <button class="btn secondary" onclick="addSampleData()">📝 إضافة بيانات تجريبية</button>
+        </div>
+
+        <!-- Log -->
+        <div class="test-section">
+            <h2>📜 سجل الاختبارات</h2>
+            <div id="log"></div>
+        </div>
+
+        <!-- Links -->
+        <div class="test-section">
+            <h2>🔗 روابط</h2>
+            <a href="index.html" class="btn">🏠 الصفحة الرئيسية</a>
+            <a href="history.html" class="btn secondary">📋 سجل الحجوزات</a>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/fileParser.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        const log = document.getElementById('log');
+        const results = document.getElementById('test-results');
+        let testResults = [];
+
+        function addLog(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString('ar-EG')}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function addTestResult(name, passed, details = '') {
+            testResults.push({ name, passed, details });
+            renderResults();
+        }
+
+        function renderResults() {
+            results.innerHTML = testResults.map(t => `
+                <div class="test-item">
+                    <div class="status ${t.passed ? 'pass' : 'fail'}">${t.passed ? '✓' : '✗'}</div>
+                    <div>
+                        <strong>${t.name}</strong>
+                        ${t.details ? `<br><small style="opacity:0.7">${t.details}</small>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearTests() {
+            testResults = [];
+            log.innerHTML = '';
+            results.innerHTML = '';
+        }
+
+        // Test Functions
+        async function runAllTests() {
+            clearTests();
+            addLog('🚀 بدء تشغيل جميع الاختبارات...', 'info');
+            
+            await testValidation();
+            await testFileParser();
+            await testAPI();
+            await testStorage();
+            
+            const passed = testResults.filter(t => t.passed).length;
+            const total = testResults.length;
+            addLog(`✅ انتهت الاختبارات: ${passed}/${total} نجحت`, passed === total ? 'success' : 'error');
+        }
+
+        async function testValidation() {
+            addLog('🔍 اختبار التحقق من البيانات...', 'info');
+            
+            // Test National ID
+            const validId = Utils.validateNationalId('29001151234567');
+            addTestResult('التحقق من الرقم القومي الصحيح', validId.isValid, '29001151234567');
+            
+            const invalidId = Utils.validateNationalId('123');
+            addTestResult('رفض الرقم القومي الخاطئ', !invalidId.isValid, '123');
+            
+            // Test Phone
+            const validPhone = Utils.validatePhone('01012345678');
+            addTestResult('التحقق من رقم الموبايل الصحيح', validPhone.isValid, '01012345678 - ' + (validPhone.details?.operator || ''));
+            
+            const invalidPhone = Utils.validatePhone('0501234567');
+            addTestResult('رفض رقم الموبايل الخاطئ', !invalidPhone.isValid, '0501234567');
+            
+            // Test Email
+            const validEmail = Utils.validateEmail('test@gmail.com');
+            addTestResult('التحقق من البريد الصحيح', validEmail.isValid, 'test@gmail.com');
+            
+            const invalidEmail = Utils.validateEmail('invalid-email');
+            addTestResult('رفض البريد الخاطئ', !invalidEmail.isValid, 'invalid-email');
+            
+            addLog('✅ انتهى اختبار التحقق', 'success');
+        }
+
+        async function testFileParser() {
+            addLog('📄 اختبار محلل الملفات...', 'info');
+            
+            // Test text extraction
+            const sampleText = `
+                الاسم بالعربية: محمد أحمد
+                الرقم القومي: 29001011234567
+                رقم الموبايل: 01012345678
+                البريد الإلكتروني: test@example.com
+                المشروع: سكن مصر
+                المساحة: 120 متر
+            `;
+            
+            const extracted = FileParser.extractDataFromText(sampleText);
+            
+            addTestResult('استخراج الاسم', extracted.nameAr === 'محمد أحمد', extracted.nameAr || 'لم يُستخرج');
+            addTestResult('استخراج الرقم القومي', extracted.nationalId === '29001011234567', extracted.nationalId || 'لم يُستخرج');
+            addTestResult('استخراج الموبايل', extracted.phone === '01012345678', extracted.phone || 'لم يُستخرج');
+            addTestResult('استخراج البريد', extracted.email === 'test@example.com', extracted.email || 'لم يُستخرج');
+            addTestResult('استخراج المشروع', extracted.project === 'sakan_misr', extracted.project || 'لم يُستخرج');
+            addTestResult('استخراج المساحة', extracted.area === '120', extracted.area || 'لم يُستخرج');
+            
+            addLog('✅ انتهى اختبار المحلل', 'success');
+        }
+
+        async function testAPI() {
+            addLog('🌐 اختبار API...', 'info');
+            
+            try {
+                // Test validation
+                const validData = {
+                    nameAr: 'محمد أحمد',
+                    nationalId: '29001011234567',
+                    phone: '01012345678',
+                    email: 'test@example.com',
+                    project: 'janna'
+                };
+                
+                const validation = HDBApi.validateData(validData);
+                addTestResult('التحقق من بيانات صحيحة', validation.isValid, 'جميع الحقول صحيحة');
+                
+                const invalidData = { nameAr: 'محمد' };
+                const invalidValidation = HDBApi.validateData(invalidData);
+                addTestResult('رفض بيانات ناقصة', !invalidValidation.isValid, invalidValidation.errors?.join(', ') || '');
+                
+                // Test helper functions
+                const age = HDBApi.calculateAge('29001011234567');
+                addTestResult('حساب العمر من الرقم القومي', age > 0, `العمر: ${age} سنة`);
+                
+                const gender = HDBApi.getGenderFromNationalId('29001011234567');
+                addTestResult('استخراج النوع', gender === 'male' || gender === 'female', `النوع: ${gender}`);
+                
+                const birthDate = HDBApi.getBirthDateFromNationalId('29001011234567');
+                addTestResult('استخراج تاريخ الميلاد', !!birthDate, `التاريخ: ${birthDate}`);
+                
+                addLog('✅ انتهى اختبار API', 'success');
+            } catch (error) {
+                addLog('❌ خطأ في API: ' + error.message, 'error');
+                addTestResult('اختبار API', false, error.message);
+            }
+        }
+
+        async function testStorage() {
+            addLog('💾 اختبار التخزين...', 'info');
+            
+            try {
+                // Test localStorage
+                const testKey = 'hdb-test-' + Date.now();
+                const testValue = { test: true, date: new Date().toISOString() };
+                
+                localStorage.setItem(testKey, JSON.stringify(testValue));
+                const retrieved = JSON.parse(localStorage.getItem(testKey));
+                const storageWorks = retrieved && retrieved.test === true;
+                
+                localStorage.removeItem(testKey);
+                addTestResult('التخزين المحلي', storageWorks, 'localStorage يعمل');
+                
+                // Test Utils.storage
+                Utils.storage.set('hdb-utils-test', { hello: 'world' }, 60000);
+                const utilsValue = Utils.storage.get('hdb-utils-test');
+                addTestResult('Utils.storage', utilsValue && utilsValue.hello === 'world', 'التخزين مع انتهاء الصلاحية');
+                Utils.storage.remove('hdb-utils-test');
+                
+                addLog('✅ انتهى اختبار التخزين', 'success');
+            } catch (error) {
+                addLog('❌ خطأ في التخزين: ' + error.message, 'error');
+                addTestResult('اختبار التخزين', false, error.message);
+            }
+        }
+
+        function addSampleData() {
+            addLog('📝 إضافة بيانات تجريبية...', 'info');
+            
+            const sampleHistory = [
+                {
+                    formNumber: 'HDB-2026-ABC123',
+                    data: {
+                        nameAr: 'أحمد محمد علي',
+                        nameEn: 'Ahmed Mohamed Ali',
+                        nationalId: '29001011234567',
+                        phone: '01012345678',
+                        email: 'ahmed@example.com',
+                        project: 'janna',
+                        area: '120',
+                        job: 'مهندس',
+                        income: '20000'
+                    },
+                    date: new Date().toISOString(),
+                    status: 'submitted'
+                },
+                {
+                    formNumber: 'HDB-2026-DEF456',
+                    data: {
+                        nameAr: 'محمد حسن إبراهيم',
+                        nameEn: 'Mohamed Hassan Ibrahim',
+                        nationalId: '28512011234567',
+                        phone: '01112345678',
+                        email: 'mohamed@example.com',
+                        project: 'sakan_misr',
+                        area: '100',
+                        job: 'محاسب',
+                        income: '15000'
+                    },
+                    date: new Date(Date.now() - 86400000).toISOString(),
+                    status: 'submitted'
+                },
+                {
+                    formNumber: 'HDB-2026-GHI789',
+                    data: {
+                        nameAr: 'علي أحمد محمود',
+                        nameEn: 'Ali Ahmed Mahmoud',
+                        nationalId: '29506011234567',
+                        phone: '01212345678',
+                        email: 'ali@example.com',
+                        project: 'dar_misr',
+                        area: '110',
+                        job: 'طبيب',
+                        income: '35000'
+                    },
+                    date: new Date(Date.now() - 172800000).toISOString(),
+                    status: 'submitted'
+                }
+            ];
+            
+            localStorage.setItem('hdb-history', JSON.stringify(sampleHistory));
+            addLog('✅ تم إضافة 3 حجوزات تجريبية', 'success');
+            addLog('📋 يمكنك مشاهدتها في صفحة السجلات', 'info');
+        }
+
+        // Run initial check
+        addLog('🏁 صفحة الاختبار جاهزة', 'info');
+        addLog('📌 اضغط على "تشغيل جميع الاختبارات" للبدء', 'info');
+    </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>بيانات حجز - سارة أحمد</title>
+<style>
+body {
+    font-family: 'Arial', 'Tahoma', sans-serif;
+    font-size: 14pt;
+    direction: rtl;
+    text-align: right;
+    line-height: 2;
+    margin: 50px;
+}
+h1 {
+    text-align: center;
+    color: #8e44ad;
+    border-bottom: 3px solid #8e44ad;
+    padding-bottom: 10px;
+}
+h2 {
+    color: #9b59b6;
+    margin-top: 30px;
+    border-right: 5px solid #9b59b6;
+    padding-right: 15px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+td {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+}
+td:first-child {
+    background: #faf5fc;
+    font-weight: bold;
+    width: 200px;
+    color: #8e44ad;
+}
+.header-info {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f5eef8;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🏠 استمارة حجز وحدة سكنية</h1>
+<div class="header-info">
+    <strong>بنك الإسكان والتعمير</strong><br>
+    نموذج بيانات الحجز الإلكتروني - مشروع جنة
+</div>
+
+<h2>📋 البيانات الشخصية</h2>
+<table>
+    <tr>
+        <td>الاسم بالعربية:</td>
+        <td>سارة أحمد محمود حسن</td>
+    </tr>
+    <tr>
+        <td>الاسم بالانجليزية:</td>
+        <td>Sara Ahmed Mahmoud Hassan</td>
+    </tr>
+    <tr>
+        <td>الرقم القومي:</td>
+        <td>29505151234568</td>
+    </tr>
+    <tr>
+        <td>تاريخ الميلاد:</td>
+        <td>1995/05/15</td>
+    </tr>
+    <tr>
+        <td>النوع:</td>
+        <td>أنثى</td>
+    </tr>
+    <tr>
+        <td>الحالة الاجتماعية:</td>
+        <td>عزباء</td>
+    </tr>
+</table>
+
+<h2>📞 بيانات التواصل</h2>
+<table>
+    <tr>
+        <td>رقم الموبايل:</td>
+        <td>01234567890</td>
+    </tr>
+    <tr>
+        <td>البريد الإلكتروني:</td>
+        <td>sara.ahmed95@hotmail.com</td>
+    </tr>
+    <tr>
+        <td>العنوان:</td>
+        <td>25 شارع الجمهورية، سموحة</td>
+    </tr>
+    <tr>
+        <td>المحافظة:</td>
+        <td>الإسكندرية</td>
+    </tr>
+</table>
+
+<h2>💼 البيانات الوظيفية</h2>
+<table>
+    <tr>
+        <td>الوظيفة:</td>
+        <td>طبيبة</td>
+    </tr>
+    <tr>
+        <td>جهة العمل:</td>
+        <td>مستشفى الإسكندرية الجامعي</td>
+    </tr>
+    <tr>
+        <td>الدخل الشهري:</td>
+        <td>35000</td>
+    </tr>
+</table>
+
+<h2>🏢 بيانات الوحدة المطلوبة</h2>
+<table>
+    <tr>
+        <td>المشروع المطلوب:</td>
+        <td>جنة</td>
+    </tr>
+    <tr>
+        <td>المدينة:</td>
+        <td>العلمين الجديدة</td>
+    </tr>
+    <tr>
+        <td>نوع الوحدة:</td>
+        <td>شقة</td>
+    </tr>
+    <tr>
+        <td>المساحة المطلوبة:</td>
+        <td>150 متر</td>
+    </tr>
+    <tr>
+        <td>عدد الغرف:</td>
+        <td>3</td>
+    </tr>
+    <tr>
+        <td>الطابق المفضل:</td>
+        <td>علوي</td>
+    </tr>
+</table>
+
+<h2>📝 ملاحظات إضافية</h2>
+<p>
+أفضل وحدة بإطلالة على البحر إن أمكن، مع وجود موقف سيارة خاص.
+</p>
+
+<br><br>
+<table style="border: none;">
+    <tr style="border: none;">
+        <td style="border: none; text-align: center;">
+            التوقيع: ________________<br>
+            التاريخ: 2026/01/02
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

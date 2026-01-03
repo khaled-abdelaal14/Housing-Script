@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔬 اختبار تلقائي - نظام الحجز</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            color: #fff;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 20px; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .result-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .result-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .test-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            margin: 5px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+        .pass { color: #2ecc71; }
+        .fail { color: #e74c3c; }
+        .summary {
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .summary h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .summary.all-pass { border: 3px solid #2ecc71; }
+        .summary.has-fail { border: 3px solid #e74c3c; }
+        .links { text-align: center; margin-top: 20px; }
+        .links a {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #f39c12;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 5px;
+            font-weight: 600;
+        }
+        .links a:hover { background: #e67e22; }
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5rem;
+        }
+        .spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔬 اختبار تلقائي لنظام الحجز الذكي</h1>
+        
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <div>جاري تشغيل الاختبارات...</div>
+        </div>
+        
+        <div id="results" style="display:none;">
+            <div id="summary" class="summary"></div>
+            <div id="results-grid" class="results-grid"></div>
+            <div class="links">
+                <a href="index.html">🏠 الصفحة الرئيسية</a>
+                <a href="history.html">📋 سجل الحجوزات</a>
+                <a href="test.html">🧪 صفحة الاختبار اليدوي</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/fileParser.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        // Test Results Storage
+        const allTests = {
+            validation: { name: '✅ التحقق من البيانات', tests: [] },
+            fileParser: { name: '📄 محلل الملفات', tests: [] },
+            api: { name: '🌐 واجهة API', tests: [] },
+            storage: { name: '💾 التخزين', tests: [] },
+            utils: { name: '🔧 الأدوات المساعدة', tests: [] }
+        };
+
+        function addTest(category, name, passed, details = '') {
+            allTests[category].tests.push({ name, passed, details });
+        }
+
+        // Run all tests automatically
+        async function runAllTests() {
+            console.log('🚀 بدء الاختبارات التلقائية...');
+            
+            // 1. Validation Tests
+            testValidation();
+            
+            // 2. File Parser Tests
+            testFileParser();
+            
+            // 3. API Tests
+            testAPI();
+            
+            // 4. Storage Tests
+            testStorage();
+            
+            // 5. Utils Tests
+            testUtils();
+            
+            // Display Results
+            displayResults();
+        }
+
+        function testValidation() {
+            // Valid National ID
+            const validNID = Utils.validateNationalId('29001151234567');
+            addTest('validation', 'رقم قومي صحيح (29001151234567)', validNID.isValid, 
+                validNID.isValid ? `النوع: ${validNID.details?.gender}, التاريخ: ${validNID.details?.birthDate}` : validNID.error);
+
+            // Invalid National ID - short
+            const shortNID = Utils.validateNationalId('123456');
+            addTest('validation', 'رفض رقم قومي قصير', !shortNID.isValid, shortNID.error);
+
+            // Invalid National ID - letters
+            const letterNID = Utils.validateNationalId('2900115ABC4567');
+            addTest('validation', 'رفض رقم قومي بحروف', !letterNID.isValid, letterNID.error);
+
+            // Valid Phone - Vodafone
+            const vodaPhone = Utils.validatePhone('01012345678');
+            addTest('validation', 'موبايل فودافون صحيح', vodaPhone.isValid, vodaPhone.details?.operator);
+
+            // Valid Phone - Etisalat
+            const etisPhone = Utils.validatePhone('01112345678');
+            addTest('validation', 'موبايل اتصالات صحيح', etisPhone.isValid, etisPhone.details?.operator);
+
+            // Valid Phone - Orange
+            const orangePhone = Utils.validatePhone('01212345678');
+            addTest('validation', 'موبايل أورانج صحيح', orangePhone.isValid, orangePhone.details?.operator);
+
+            // Valid Phone - WE
+            const wePhone = Utils.validatePhone('01512345678');
+            addTest('validation', 'موبايل وي صحيح', wePhone.isValid, wePhone.details?.operator);
+
+            // Invalid Phone
+            const badPhone = Utils.validatePhone('0501234567');
+            addTest('validation', 'رفض رقم موبايل خاطئ', !badPhone.isValid, badPhone.error);
+
+            // Valid Email
+            const validEmail = Utils.validateEmail('test@gmail.com');
+            addTest('validation', 'بريد إلكتروني صحيح', validEmail.isValid);
+
+            // Invalid Email
+            const badEmail = Utils.validateEmail('not-an-email');
+            addTest('validation', 'رفض بريد خاطئ', !badEmail.isValid, badEmail.error);
+
+            // Email with typo suggestion
+            const typoEmail = Utils.validateEmail('test@gmial.com');
+            addTest('validation', 'اكتشاف خطأ إملائي بالبريد', !!typoEmail.warning, typoEmail.warning);
+        }
+
+        function testFileParser() {
+            const sampleText = `
+                الاسم بالعربية: محمد أحمد علي
+                الاسم بالانجليزية: Mohamed Ahmed Ali
+                الرقم القومي: 29001011234567
+                رقم الموبايل: 01012345678
+                البريد الإلكتروني: mohamed@example.com
+                المحافظة: القاهرة
+                المشروع المطلوب: سكن مصر
+                المساحة المطلوبة: 120 متر
+                الوظيفة: مهندس
+                الدخل الشهري: 25000
+            `;
+
+            const data = FileParser.extractDataFromText(sampleText);
+
+            addTest('fileParser', 'استخراج الاسم بالعربية', data.nameAr === 'محمد أحمد علي', data.nameAr || 'فشل');
+            addTest('fileParser', 'استخراج الاسم بالانجليزية', data.nameEn === 'Mohamed Ahmed Ali', data.nameEn || 'فشل');
+            addTest('fileParser', 'استخراج الرقم القومي', data.nationalId === '29001011234567', data.nationalId || 'فشل');
+            addTest('fileParser', 'استخراج رقم الموبايل', data.phone === '01012345678', data.phone || 'فشل');
+            addTest('fileParser', 'استخراج البريد الإلكتروني', data.email === 'mohamed@example.com', data.email || 'فشل');
+            addTest('fileParser', 'تحويل المحافظة لكود', data.governorate === 'cairo', data.governorate || 'فشل');
+            addTest('fileParser', 'تحويل المشروع لكود', data.project === 'sakan_misr', data.project || 'فشل');
+            addTest('fileParser', 'استخراج المساحة', data.area === '120', data.area || 'فشل');
+            addTest('fileParser', 'استخراج الوظيفة', data.job === 'مهندس', data.job || 'فشل');
+            addTest('fileParser', 'استخراج الدخل', data.income === '25000', data.income || 'فشل');
+
+            // Test gender normalization
+            const maleNorm = FileParser.normalizeGender('ذكر');
+            addTest('fileParser', 'تحويل النوع (ذكر)', maleNorm === 'male', maleNorm);
+
+            const femaleNorm = FileParser.normalizeGender('أنثى');
+            addTest('fileParser', 'تحويل النوع (أنثى)', femaleNorm === 'female', femaleNorm);
+
+            // Test marital status
+            const married = FileParser.normalizeMaritalStatus('متزوج');
+            addTest('fileParser', 'تحويل الحالة الاجتماعية', married === 'married', married);
+        }
+
+        function testAPI() {
+            // Valid data validation
+            const validData = {
+                nameAr: 'محمد أحمد علي',
+                nationalId: '29001011234567',
+                phone: '01012345678',
+                email: 'test@example.com',
+                project: 'janna'
+            };
+            const validResult = HDBApi.validateData(validData);
+            addTest('api', 'قبول بيانات صحيحة', validResult.isValid, 'جميع الحقول صحيحة');
+
+            // Missing fields
+            const missingData = { nameAr: 'محمد' };
+            const missingResult = HDBApi.validateData(missingData);
+            addTest('api', 'رفض بيانات ناقصة', !missingResult.isValid, `${missingResult.errors?.length} أخطاء`);
+
+            // Calculate age
+            const age = HDBApi.calculateAge('29001011234567');
+            addTest('api', 'حساب العمر من الرقم القومي', age > 0 && age < 150, `العمر: ${age} سنة`);
+
+            // Get gender
+            const gender = HDBApi.getGenderFromNationalId('29001011234567');
+            addTest('api', 'استخراج النوع من الرقم القومي', gender === 'male' || gender === 'female', gender);
+
+            // Get birth date
+            const birthDate = HDBApi.getBirthDateFromNationalId('29001011234567');
+            addTest('api', 'استخراج تاريخ الميلاد', birthDate === '1990-01-01', birthDate);
+
+            // Get governorate
+            const gov = HDBApi.getGovernorateFromNationalId('29001011234567');
+            addTest('api', 'استخراج المحافظة من الرقم القومي', !!gov, gov);
+
+            // Generate form number
+            const formNum = HDBApi.generateFormNumber();
+            addTest('api', 'إنشاء رقم استمارة', formNum.startsWith('HDB-'), formNum);
+
+            // Prepare payload
+            const payload = HDBApi.preparePayload(validData);
+            addTest('api', 'تجهيز البيانات للإرسال', payload.personal && payload.contact && payload.unit, 'Payload structure OK');
+        }
+
+        function testStorage() {
+            // LocalStorage basic
+            const testKey = 'auto-test-' + Date.now();
+            localStorage.setItem(testKey, 'test-value');
+            const retrieved = localStorage.getItem(testKey);
+            localStorage.removeItem(testKey);
+            addTest('storage', 'التخزين المحلي الأساسي', retrieved === 'test-value');
+
+            // Utils.storage with expiry
+            Utils.storage.set('test-expiry', { data: 'test' }, 60000);
+            const expiryData = Utils.storage.get('test-expiry');
+            Utils.storage.remove('test-expiry');
+            addTest('storage', 'التخزين مع وقت انتهاء', expiryData && expiryData.data === 'test');
+
+            // JSON storage
+            const jsonData = { name: 'محمد', age: 30, items: [1, 2, 3] };
+            localStorage.setItem('json-test', JSON.stringify(jsonData));
+            const parsedData = JSON.parse(localStorage.getItem('json-test'));
+            localStorage.removeItem('json-test');
+            addTest('storage', 'تخزين واسترجاع JSON', parsedData.name === 'محمد' && parsedData.items.length === 3);
+        }
+
+        function testUtils() {
+            // Format date
+            const formattedDate = Utils.formatDate('2026-01-02');
+            addTest('utils', 'تنسيق التاريخ', formattedDate.includes('2026') || formattedDate.includes('يناير'), formattedDate);
+
+            // Format currency
+            const currency = Utils.formatCurrency(25000);
+            addTest('utils', 'تنسيق العملة', currency.includes('25') && (currency.includes('ج.م') || currency.includes('EGP')), currency);
+
+            // Format file size
+            const size1 = Utils.formatFileSize(1024);
+            addTest('utils', 'تنسيق حجم الملف (KB)', size1.includes('1') && size1.includes('كيلو'), size1);
+
+            const size2 = Utils.formatFileSize(1048576);
+            addTest('utils', 'تنسيق حجم الملف (MB)', size2.includes('1') && size2.includes('ميجا'), size2);
+
+            // Format phone
+            const phone = Utils.formatPhone('01012345678');
+            addTest('utils', 'تنسيق رقم الموبايل', phone.includes(' '), phone);
+
+            // Mask national ID
+            const masked = Utils.maskNationalId('29001011234567');
+            addTest('utils', 'إخفاء الرقم القومي', masked.includes('*') && masked.length === 14, masked);
+
+            // Mask email
+            const maskedEmail = Utils.maskEmail('test@gmail.com');
+            addTest('utils', 'إخفاء البريد الإلكتروني', maskedEmail.includes('*') && maskedEmail.includes('@gmail.com'), maskedEmail);
+
+            // Arabic to English numerals
+            const english = Utils.arabicToEnglishNumerals('٠١٢٣٤٥٦٧٨٩');
+            addTest('utils', 'تحويل أرقام عربية لإنجليزية', english === '0123456789', english);
+
+            // English to Arabic numerals
+            const arabic = Utils.englishToArabicNumerals('0123456789');
+            addTest('utils', 'تحويل أرقام إنجليزية لعربية', arabic === '٠١٢٣٤٥٦٧٨٩', arabic);
+
+            // Generate ID
+            const id = Utils.generateId('test');
+            addTest('utils', 'إنشاء معرف فريد', id.startsWith('test_'), id);
+
+            // Check browser support
+            const support = Utils.checkBrowserSupport();
+            addTest('utils', 'فحص دعم المتصفح', support.webStorage && support.fetch, 
+                `Storage: ${support.webStorage}, Fetch: ${support.fetch}`);
+
+            // isEmpty
+            addTest('utils', 'فحص كائن فارغ', Utils.isEmpty({}) === true && Utils.isEmpty({a:1}) === false);
+
+            // deepClone
+            const original = { a: 1, b: { c: 2 } };
+            const cloned = Utils.deepClone(original);
+            cloned.b.c = 999;
+            addTest('utils', 'نسخ عميق للكائنات', original.b.c === 2 && cloned.b.c === 999);
+        }
+
+        function displayResults() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+
+            let totalPassed = 0;
+            let totalTests = 0;
+            let html = '';
+
+            for (const [key, category] of Object.entries(allTests)) {
+                const passed = category.tests.filter(t => t.passed).length;
+                const total = category.tests.length;
+                totalPassed += passed;
+                totalTests += total;
+
+                html += `
+                    <div class="result-card">
+                        <h3>${category.name} (${passed}/${total})</h3>
+                        ${category.tests.map(t => `
+                            <div class="test-row">
+                                <span>${t.name}</span>
+                                <span class="${t.passed ? 'pass' : 'fail'}">${t.passed ? '✓' : '✗'}</span>
+                            </div>
+                            ${t.details ? `<div style="font-size:0.8rem;opacity:0.7;padding:0 12px;margin-bottom:5px;">↳ ${t.details}</div>` : ''}
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            document.getElementById('results-grid').innerHTML = html;
+
+            const allPassed = totalPassed === totalTests;
+            document.getElementById('summary').className = `summary ${allPassed ? 'all-pass' : 'has-fail'}`;
+            document.getElementById('summary').innerHTML = `
+                <h2>${allPassed ? '🎉' : '⚠️'} ${totalPassed} / ${totalTests}</h2>
+                <p>${allPassed ? 'جميع الاختبارات نجحت!' : 'بعض الاختبارات فشلت'}</p>
+                <p style="opacity:0.7;font-size:0.9rem;">تم التشغيل في: ${new Date().toLocaleString('ar-EG')}</p>
+            `;
+
+            console.log(`✅ انتهت الاختبارات: ${totalPassed}/${totalTests}`);
+        }
+
+        // Run tests when page loads
+        window.onload = function() {
+            setTimeout(runAllTests, 500);
+        };
+    </script>
+</body>
+</html>
